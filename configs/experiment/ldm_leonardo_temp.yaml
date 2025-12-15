@@ -1,0 +1,69 @@
+# @package _global_
+
+# to execute this experiment run:
+# python src/train.py experiment=downscaling_LDM_res_UV
+
+defaults:
+  - override /model: ldm.yaml
+  - override /logger: tensorboard.yaml
+  - override /trainer: gpu.yaml
+  
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: ["downscaling", "ldm_high_res"]
+
+data:
+  target_vars:
+    high_res: ['tmax', 'tmin']
+    low_res: ["mslp", "q_70000.0", "q_92500.0", "ssrd", "t2m", "t_70000.0", "t_92500.0", "z_50000.0", "z_85000.0"]
+  metadata_file_name: "metadata_mswx.csv"
+  crop_size: 256
+  batch_size: 8
+  num_workers: 32
+  nn_lowres: False
+  reduce_ens: True
+
+model:
+  context_encoder:
+    autoencoder:
+      - _target_: src.models.ae_module.AutoencoderKL
+        encoder:
+          _target_: src.models.components.ae.SimpleConvEncoder
+          in_dim: 19 # 19 static
+          levels: 3
+          ch_mult: 2
+        decoder: None
+        base_learning_rate: 4.5e-6
+      - _target_: src.models.ae_module.EncoderLRES
+        encoded_channels: 720 # Twice the size of low res(+ leadtime encoding)
+    embed_dim: [128, 128] # Static, LR | Decrease LR number of channels from 728 to 128
+    forecast_steps: 123
+    num_feature_maps: 360 # LR size
+    mlp_hidden_dim: 256
+    embed_dim_out: 256
+  denoiser:
+    in_channels: 64 # 32 * in_dim
+    out_channels: 64
+  autoencoder:
+    encoder:
+      in_dim: 2
+    decoder:
+      in_dim: 2
+    # unet_regr:
+    #   net:
+    #     out_ch: 3
+    #   ckpt_path: ${paths.pretrained_models_dir}UNET_UV.ckpt
+    ae_flag: 'hres'
+  base_learning_rate: 3.125e-06
+  ae_load_state_file: '/leonardo_scratch/fast/CNHPC_1803051/hammon/logs/train/runs/ae_mswx_temp_only/checkpoints/last.ckpt'
+
+callbacks:
+  early_stopping:
+    patience: 50
+
+trainer:
+  strategy: ddp_find_unused_parameters_true
+  devices: 4
+# # if we want to resume training from a checkpoint
+# ckpt_path: '/leonardo_scratch/fast/CNHPC_1803051/hammon/logs/train/runs/2025-03-20_12-54-55/checkpoints/last-v1.ckpt'

@@ -1,0 +1,17 @@
+_target_: src.models.unet_module.UnetLitModule
+
+net:
+  _target_: src.models.components.unet.DownscalingUnet
+  in_ch: 42 # 19 static, 19 low res, 4 leadtime
+  features: [64,128,256,512]
+  resblock_depth: 2
+  allow_leadtime: True
+  forecast_steps: 123
+  mlp_hidden_dim: 256
+
+base_learning_rate: 4.5e-6
+
+# loss:
+#   _target_: torch.nn.MSELoss
+#   reduction: mean
+

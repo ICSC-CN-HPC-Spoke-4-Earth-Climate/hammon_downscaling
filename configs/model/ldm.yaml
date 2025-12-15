@@ -1,0 +1,102 @@
+_target_: src.models.ldm_module.LatentDiffusion
+parameterization: "v"
+
+denoiser:
+  _target_: src.models.components.ldm.denoiser.UNetModel
+  in_channels: 32
+  model_channels: 256
+  out_channels: 32
+  num_res_blocks: 2
+  attention_resolutions: [1, 2] # (1,2)
+  dims: 2
+  channel_mult: [1,2,4] # (1, 2, 4)
+  num_heads: 8
+  context_ch: [256,512,1024]
+
+# autoencoder: ${model.ae}
+
+# autoencoder:
+#   defaults:
+#     - ae.yaml
+
+# autoencoder: ae.yaml
+
+autoencoder: 
+  _target_: src.models.ae_module.AutoencoderKL
+  encoder:
+    _target_: src.models.components.ae.SimpleConvEncoder
+    levels: 3
+  decoder:
+    _target_: src.models.components.ae.SimpleConvDecoder
+    levels: 3
+  base_learning_rate: 4.5e-6
+  # unet_regr:
+  #   _target_: src.models.unet_module.UnetLitModule
+  #   net:
+  #     _target_: src.models.components.unet.DownscalingUnet
+  #     in_ch: 32
+  #     out_ch: 1
+  #     features: [64,128,256,512]
+  #   loss:
+      #   _target_: src.models.unet_module.MseLossPerChannel
+      #   ch_names: ['prec', 'tmax','tmin']
+      # base_learning_rate: 4.5e-6
+  # ae_flag: 'residual'
+
+
+### Conditioning according to Leadtime
+# define: &low_res_encoded_channels 46
+
+context_encoder:
+  _target_: src.models.components.ldm.conditioner.AFNOConditionerNetCascade
+  num_feature_maps: &low_res_encoded_channels 23
+  autoencoder:
+    - _target_: src.models.ae_module.AutoencoderKL
+      encoder:
+        _target_: src.models.components.ae.SimpleConvEncoder
+        in_dim: 19 # 19 static
+        levels: 3
+        ch_mult: 2
+      decoder: None
+      base_learning_rate: 4.5e-6
+    - _target_: src.models.ae_module.EncoderLRES
+      encoded_channels: $(( ${*low_res_encoded_channels} * 2))  # Twice the size of low res(+ leadtime encoding)
+  train_autoenc: True
+  cascade_depth: 3
+  embed_dim: [128, 24]    # list length=nr of different inputs
+  analysis_depth: [4,4]   # nr of AFNO block in analysis
+  afno_fusion: True
+  input_size_ratios: [1,1] # (1,1)
+  embed_dim_out: 256
+  forecast_steps: 4        # Total amount of leadtime classes (one-hot encoding)
+  mlp_hidden_dim: 256      # Amount of inner MLP layer dimension
+  embed_lead_time: [False, True]  # Allow input data to be conditioned by leadtime embedding 
+  resnet_leadtime: True           # Allow to perform time embedding conditioning in ResBlock
+  
+base_learning_rate: 4.5e-6
+
+ae_load_state_file: None
+
+
+### Deprecated 
+
+# context_encoder:
+#   _target_: src.models.components.ldm.conditioner.AFNOConditionerNetCascade
+#   autoencoder:
+#     - _target_: src.models.ae_module.AutoencoderKL
+#       encoder:
+#         _target_: src.models.components.ae.SimpleConvEncoder
+#         in_dim: 19 # 19 static
+#         levels: 3
+#         ch_mult: 2
+#       decoder: None
+#       base_learning_rate: 4.5e-6
+#     - _target_: src.models.ae_module.EncoderLRES
+#       encoded_channels: 46
+#   train_autoenc: True
+#   cascade_depth: 3
+#   embed_dim: [128, 24]    # list length=nr of different inputs
+#   analysis_depth: [4,4]   # nr of AFNO block in analysis
+#   afno_fusion: True
+#   input_size_ratios: [1,1] # (1,1)
+#   embed_dim_out: 256

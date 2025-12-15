@@ -1,0 +1,24 @@
+[project]
+name = "hammon"
+version = "0.1.0"
+description = "HaMMon Project"
+authors = [{ name = "Uladzislau Azhel", email = "uazhel@fbk.eu" }]
+requires-python = ">=3.12.3,<3.14"
+readme = "README.md"
+dependencies = [
+    "cdsapi>=0.7.0,<0.8",
+    "netcdf4>=1.7.1.post1,<2",
+    "dask>=2024.7.1,<2025",
+    "xarray>=2024.7.0,<2025",
+    "zarr>=2.18.2,<3",
+    "rasterio>=1.3.10,<2",
+    "rioxarray>=0.17.0,<0.18",
+    "scipy>=1.14.0,<2",
+    "torch>=2.4.1,<3",
+    "lightning>=2.4.0,<3",
+    "hydra-core>=1.3.2,<2",
+    "hydra-colorlog>=1.2.0,<2",
+    "hydra-optuna-sweeper>=1.2.0,<2",
+    "pysteps>=1.18.1",
+    "einops>=0.8.1",
+]

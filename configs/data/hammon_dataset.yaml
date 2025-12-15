@@ -1,0 +1,19 @@
+_target_: src.data.hammon_datamodule.HammonDataModule
+data_dir: ${paths.data_dir}
+static_vars: ['dtm', 'lcc_111', 'lcc_114', 'lcc_115', 'lcc_116', 'lcc_121', 'lcc_125', 'lcc_126', 'lcc_20', 'lcc_200', 'lcc_30', 'lcc_40',
+              'lcc_50', 'lcc_60', 'lcc_70', 'lcc_80', 'lcc_90', 'x_3035', 'y_3035']
+target_vars:
+  low_res: ["mslp", "q_50000.0", "q_70000.0", "q_85000.0", "ssrd", "sst", "t2m", "t_50000.0", "t_70000.0", "t_85000.0", "u10", "u_50000.0", "u_85000.0", "v10", "v_50000.0", "v_85000.0", "z_50000.0", "z_70000.0", "z_85000.0"]
+  high_res: ['prec', 'tmax', 'tmin'] # mandatory list of high res target e.g. ['2mT'] or ['U10','V10']
+split: True
+lr_zarr_fn: 'sps35.zarr'
+hr_zarr_fn: 'mswx.zarr'
+crop_size: 256
+high_res_only: False
+reduce_ens: False
+min_leadtime: 0
+max_leadtime: 122
+batch_size: 4
+num_workers: 16
+pin_memory: False
+ens_member: null

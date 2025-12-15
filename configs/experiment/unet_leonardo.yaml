@@ -1,0 +1,39 @@
+# @package _global_
+
+# to execute this experiment run:
+# python src/train.py experiment=downscaling_UNET_UV
+
+defaults:
+  - override /model: unet.yaml
+  - override /logger: tensorboard.yaml
+  - override /trainer: ddp.yaml
+  
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: ["downscaling", "unet_hammon"]
+
+data:
+  target_vars:
+    high_res: ['prec', 'tmax','tmin']
+  nn_lowres: True
+  batch_size: 32
+  num_workers: 32
+
+model:
+  net:
+    out_ch: 3
+  loss:
+    _target_: src.models.unet_module.MseLossPerChannel
+    ch_names: ['prec', 'tmax','tmin']
+  base_learning_rate: 4.5e-6
+
+
+# trainer:
+#   devices: 3
+#   detect_anomaly: True
+
+
+# # if we want to resume training from a checkpoint
+# ckpt_path: '/home/gabriele/Documents/fbk/icsc/downscaling-hydra/logs/train/runs/2023-11-15_14-19-52/checkpoints/epoch_077.ckpt'

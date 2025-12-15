@@ -1,0 +1,46 @@
+# @package _global_
+
+# to execute this experiment run:
+# python src/train.py experiment=downscaling_VAE_res_2mT
+
+defaults:
+  - override /model: ae.yaml
+  - override /logger: tensorboard.yaml
+  - override /trainer: ddp.yaml
+  
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: ["downscaling", "high_res"]
+
+data:
+  target_vars:
+    high_res: ['prec']
+  high_res_only: True
+  crop_size: 256
+  batch_size: 32
+  num_workers: 32
+  
+model:
+  ae_flag: 'hres'
+  base_learning_rate: 4.5e-6
+  use_mwae: True
+  encoder:
+    in_dim: 1
+  decoder:
+    in_dim: 1
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/rec_loss"
+  
+  early_stopping:
+    monitor: "val/rec_loss"
+
+trainer:
+  max_epochs: 250
+
+optimized_metric: val/rec_loss
+
+# ckpt_path: '/leonardo_scratch/fast/CNHPC_1803051/hammon/logs/train/runs/2025-02-10_17-47-40_ae/checkpoints/last.ckpt'
