@@ -1,0 +1,9 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "time",
+        "ens_member",
+        "var",
+        "y",
+        "x"
+    ]
+}

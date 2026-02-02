@@ -1,0 +1,722 @@
+{
+    "metadata": {
+        ".zattrs": {},
+        ".zgroup": {
+            "zarr_format": 2
+        },
+        "band/.zarray": {
+            "chunks": [
+                1
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1
+            ],
+            "zarr_format": 2
+        },
+        "band/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band"
+            ]
+        },
+        "dtm/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "dtm/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_111/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_111/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_114/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_114/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_115/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_115/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_116/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_116/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_121/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_121/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_125/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_125/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_126/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_126/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_20/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_20/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_200/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_200/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_30/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_30/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_40/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_40/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_50/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_50/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_60/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_60/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_70/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_70/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_80/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_80/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "lcc_90/.zarray": {
+            "chunks": [
+                1,
+                144,
+                152
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "lcc_90/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "spatial_ref/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "spatial_ref/.zattrs": {
+            "GeoTransform": "3270000.0 8000.0 0.0 3338000.0 0.0 -8000.0",
+            "_ARRAY_DIMENSIONS": [],
+            "crs_wkt": "PROJCS[\"ETRS89-extended / LAEA Europe\",GEOGCS[\"ETRS89\",DATUM[\"European_Terrestrial_Reference_System_1989\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6258\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4258\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",52],PARAMETER[\"longitude_of_center\",10],PARAMETER[\"false_easting\",4321000],PARAMETER[\"false_northing\",3210000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Northing\",NORTH],AXIS[\"Easting\",EAST],AUTHORITY[\"EPSG\",\"3035\"]]",
+            "false_easting": 4321000.0,
+            "false_northing": 3210000.0,
+            "geographic_crs_name": "ETRS89",
+            "grid_mapping_name": "lambert_azimuthal_equal_area",
+            "horizontal_datum_name": "European Terrestrial Reference System 1989",
+            "inverse_flattening": 298.257222101,
+            "latitude_of_projection_origin": 52.0,
+            "longitude_of_prime_meridian": 0.0,
+            "longitude_of_projection_origin": 10.0,
+            "prime_meridian_name": "Greenwich",
+            "projected_crs_name": "ETRS89-extended / LAEA Europe",
+            "reference_ellipsoid_name": "GRS 1980",
+            "semi_major_axis": 6378137.0,
+            "semi_minor_axis": 6356752.314140356,
+            "spatial_ref": "PROJCS[\"ETRS89-extended / LAEA Europe\",GEOGCS[\"ETRS89\",DATUM[\"European_Terrestrial_Reference_System_1989\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6258\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4258\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",52],PARAMETER[\"longitude_of_center\",10],PARAMETER[\"false_easting\",4321000],PARAMETER[\"false_northing\",3210000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Northing\",NORTH],AXIS[\"Easting\",EAST],AUTHORITY[\"EPSG\",\"3035\"]]"
+        },
+        "x/.zarray": {
+            "chunks": [
+                304
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                304
+            ],
+            "zarr_format": 2
+        },
+        "x/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "x"
+            ]
+        },
+        "x_3035/.zarray": {
+            "chunks": [
+                1,
+                144,
+                304
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "x_3035/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        },
+        "y/.zarray": {
+            "chunks": [
+                288
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                288
+            ],
+            "zarr_format": 2
+        },
+        "y/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "y"
+            ]
+        },
+        "y_3035/.zarray": {
+            "chunks": [
+                1,
+                144,
+                304
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1,
+                288,
+                304
+            ],
+            "zarr_format": 2
+        },
+        "y_3035/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "band",
+                "y",
+                "x"
+            ],
+            "coordinates": "spatial_ref"
+        }
+    },
+    "zarr_consolidated_format": 1
+}
